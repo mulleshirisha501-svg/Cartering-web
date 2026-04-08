@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astraè Catering – Luxury Catering for Grand Celebrations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #F5E6B8;
+  --dark: #080806;
+  --dark2: #0F0E0A;
+  --dark3: #1A1812;
+  --cream: #F2EAD3;
+  --text: #E8E0CC;
+  --muted: #8A7D65;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(201,168,76,0.2);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s, opacity 0.3s;
+  mix-blend-mode: normal;
+}
+#cursor-ring {
+  position: fixed;
+  width: 44px; height: 44px;
+  border: 1.5px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+}
+#cursor.cursor-hover { width: 8px; height: 8px; background: var(--gold-light); }
+#cursor-ring.cursor-hover { width: 70px; height: 70px; border-color: var(--gold); }
+
+/* ===== NOISE OVERLAY ===== */
+.noise {
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grainShift 0.8s steps(1) infinite;
+}
+@keyframes grainShift { 0%{transform:translate(0,0)} 10%{transform:translate(-2%,-2%)} 20%{transform:translate(3%,1%)} 30%{transform:translate(-1%,3%)} 40%{transform:translate(2%,-2%)} 50%{transform:translate(-3%,2%)} 60%{transform:translate(1%,-3%)} 70%{transform:translate(-2%,2%)} 80%{transform:translate(3%,-1%)} 90%{transform:translate(-1%,2%)} 100%{transform:translate(2%,0)} }
+
+/* ===== HERO ===== */
+#hero {
+  position: relative;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from{transform:scale(1)} to{transform:scale(1.08)} }
+.hero-video-wrap video, .hero-video-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, #080806 0%, rgba(8,8,6,0.55) 40%, rgba(8,8,6,0.2) 70%, transparent 100%),
+              linear-gradient(to right, rgba(8,8,6,0.5) 0%, transparent 60%);
+}
+.hero-content {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 0 24px;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 8px 24px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+  background: rgba(201,168,76,0.06);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 300;
+  line-height: 1.0;
+  color: #fff;
+  letter-spacing: -1px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+  margin-bottom: 20px;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  opacity: 0;
+  animation: fadeUp 1s ease 1.1s forwards;
+  margin-bottom: 48px;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== PILL BUTTON ===== */
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 40px;
+  border-radius: 100px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  border: 1px solid rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.08);
+  backdrop-filter: blur(20px);
+  color: var(--gold-light);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: fadeUp 1s ease 1.4s forwards;
+  opacity: 0;
+  box-shadow: 0 0 30px rgba(201,168,76,0.15), inset 0 0 20px rgba(201,168,76,0.05);
+  animation: fadeUp 1s ease 1.4s forwards, glowPulse 3s ease-in-out 2.4s infinite;
+}
+@keyframes glowPulse { 0%,100%{box-shadow:0 0 30px rgba(201,168,76,0.15), inset 0 0 20px rgba(201,168,76,0.05)} 50%{box-shadow:0 0 60px rgba(201,168,76,0.35), inset 0 0 30px rgba(201,168,76,0.1)} }
+.btn-pill:hover {
+  background: rgba(201,168,76,0.18);
+  border-color: var(--gold);
+  color: #fff;
+  transform: scale(1.04);
+  box-shadow: 0 0 80px rgba(201,168,76,0.4);
+}
+.btn-pill::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 100px;
+  background: radial-gradient(circle at var(--rx,50%) var(--ry,50%), rgba(255,255,255,0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-pill:hover::after { opacity: 1; }
+.btn-pill-dark {
+  background: linear-gradient(135deg, var(--gold) 0%, #A8892A 100%);
+  border-color: transparent;
+  color: var(--dark);
+  font-weight: 600;
+}
+.btn-pill-dark:hover { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); color: var(--dark); box-shadow: 0 0 60px rgba(201,168,76,0.5); }
+
+/* Ripple */
+.ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,0.3); transform:scale(0); animation:rippleAnim 0.6s linear; pointer-events:none; }
+@keyframes rippleAnim { to{transform:scale(4);opacity:0} }
+
+/* ===== SCROLL SECTIONS ===== */
+section {
+  position: relative;
+  padding: 120px 0;
+  will-change: opacity, transform, filter;
+}
+.section-inner { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+
+/* ===== SECTION LABELS ===== */
+.s-label {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.s-label::before { content:''; width:40px; height:1px; background:var(--gold); }
+.s-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.s-title em { font-style: italic; color: var(--gold-light); }
+.s-desc {
+  font-size: 15px; font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 500px;
+}
+
+/* ===== ABOUT SECTION ===== */
+#about { background: var(--dark2); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-wrap img {
+  width: 100%; height: 550px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+.about-img-accent {
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 200px; height: 200px;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.about-img-year {
+  position: absolute;
+  top: -20px; left: -20px;
+  background: var(--dark);
+  border: 1px solid var(--glass-border);
+  padding: 20px 30px;
+  text-align: center;
+}
+.about-img-year .num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:var(--gold); display:block; }
+.about-img-year .lbl { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.stat-row { display:flex; gap:40px; margin-top:40px; }
+.stat-item .num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:var(--gold-light); display:block; }
+.stat-item .lbl { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+
+/* ===== MENU SECTION ===== */
+#menu { background: var(--dark3); }
+.menu-tabs {
+  display:flex; gap:8px; margin-bottom:48px; flex-wrap:wrap;
+}
+.menu-tab {
+  padding:10px 28px; border-radius:100px;
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase;
+  cursor:none; border:1px solid var(--glass-border);
+  background:transparent; color:var(--muted);
+  transition:all 0.3s;
+}
+.menu-tab.active, .menu-tab:hover { background:var(--gold); border-color:var(--gold); color:var(--dark); }
+.menu-category { display:none; }
+.menu-category.active { display:block; }
+.cat-label {
+  font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:5px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:24px; padding-bottom:12px;
+  border-bottom:1px solid var(--glass-border);
+}
+.menu-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; margin-bottom:48px;
+}
+.menu-card {
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  overflow:hidden;
+  cursor:none;
+  transition:all 0.4s cubic-bezier(0.23,1,0.32,1);
+  position:relative;
+  transform-style:preserve-3d;
+}
+.menu-card:hover {
+  transform:translateY(-8px) rotate3d(1,1,0,2deg);
+  border-color:rgba(201,168,76,0.5);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.15);
+}
+.menu-card-img {
+  width:100%; height:150px;
+  object-fit:cover; display:block;
+  transition:transform 0.6s ease;
+}
+.menu-card:hover .menu-card-img { transform:scale(1.06); }
+.menu-card-body { padding:14px 16px; }
+.menu-card-name { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:400; color:#fff; margin-bottom:4px; }
+.menu-card-price { font-size:13px; font-weight:500; color:var(--gold); }
+.menu-card-check {
+  position:absolute; top:10px; right:10px;
+  width:28px; height:28px; border-radius:50%;
+  border:1.5px solid rgba(201,168,76,0.4);
+  background:rgba(8,8,6,0.7);
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s;
+  backdrop-filter:blur(10px);
+}
+.menu-card.selected .menu-card-check { background:var(--gold); border-color:var(--gold); }
+.menu-card.selected { border-color:var(--gold); }
+.menu-card-check svg { width:14px; height:14px; fill:none; stroke:var(--dark); stroke-width:2.5; opacity:0; transition:opacity 0.2s; }
+.menu-card.selected .menu-card-check svg { opacity:1; }
+
+/* Cart */
+.cart-bar {
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(120px);
+  background:rgba(15,14,10,0.9);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(30px);
+  border-radius:100px;
+  padding:16px 32px;
+  display:flex; align-items:center; gap:24px;
+  z-index:1000;
+  transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.cart-bar.visible { transform:translateX(-50%) translateY(0); }
+.cart-count { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--gold); font-weight:300; }
+.cart-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+
+/* ===== GALLERY ===== */
+#gallery { background:var(--dark2); }
+.gallery-masonry {
+  columns:4; column-gap:16px;
+}
+@media(max-width:900px){.gallery-masonry{columns:2;}}
+.gallery-item {
+  break-inside:avoid; margin-bottom:16px; position:relative; overflow:hidden; border-radius:8px; cursor:none;
+}
+.gallery-item img { width:100%; display:block; transition:transform 0.5s ease; border-radius:8px; }
+.gallery-item:hover img { transform:scale(1.07); }
+.gallery-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(8,8,6,0.8) 0%,transparent 50%);
+  opacity:0; transition:opacity 0.3s;
+  display:flex; align-items:flex-end; padding:16px;
+  border-radius:8px;
+}
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.gallery-overlay span { font-family:'Cormorant Garamond',serif; font-size:15px; color:#fff; }
+
+/* Lightbox */
+#lightbox {
+  position:fixed; inset:0; z-index:10000;
+  background:rgba(8,8,6,0.95);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity 0.4s;
+  backdrop-filter:blur(20px);
+}
+#lightbox.open { opacity:1; pointer-events:all; }
+#lightbox img { max-width:90vw; max-height:88vh; object-fit:contain; border-radius:8px; }
+#lightbox-close {
+  position:absolute; top:24px; right:32px;
+  font-size:32px; color:var(--muted); cursor:none; transition:color 0.2s;
+}
+#lightbox-close:hover { color:#fff; }
+
+/* ===== BOOKING FORM ===== */
+#booking { background:var(--dark3); }
+.form-wrap {
+  max-width:700px; margin:0 auto;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  padding:56px;
+  backdrop-filter:blur(20px);
+}
+.steps-indicator {
+  display:flex; gap:0; margin-bottom:48px; position:relative;
+}
+.steps-indicator::before {
+  content:''; position:absolute; top:18px; left:0; right:0; height:1px;
+  background:var(--glass-border);
+}
+.step-dot {
+  flex:1; text-align:center; position:relative; z-index:1;
+}
+.step-dot-inner {
+  width:36px; height:36px; border-radius:50%;
+  border:1px solid var(--glass-border);
+  background:var(--dark); display:inline-flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:500; color:var(--muted);
+  transition:all 0.4s;
+  margin-bottom:8px;
+}
+.step-dot.active .step-dot-inner { background:var(--gold); border-color:var(--gold); color:var(--dark); font-weight:600; }
+.step-dot.done .step-dot-inner { background:rgba(201,168,76,0.2); border-color:var(--gold); color:var(--gold); }
+.step-dot-label { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+.step-dot.active .step-dot-label { color:var(--gold); }
+
+.form-step { display:none; animation:slideIn 0.4s ease; }
+.form-step.active { display:block; }
+@keyframes slideIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+.form-field { margin-bottom:28px; }
+.form-label { display:block; font-size:11px; font-weight:500; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.form-input {
+  width:100%; background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border); border-radius:8px;
+  padding:16px 20px; color:#fff; font-family:'Montserrat',sans-serif; font-size:14px;
+  outline:none; transition:all 0.3s;
+}
+.form-input:focus { border-color:var(--gold); box-shadow:0 0 20px rgba(201,168,76,0.1); background:rgba(201,168,76,0.04); }
+.form-input::placeholder { color:var(--muted); }
+
+.event-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.event-btn {
+  padding:14px 28px; border-radius:100px; font-family:'Montserrat',sans-serif;
+  font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase;
+  border:1px solid var(--glass-border); background:transparent; color:var(--muted); cursor:none;
+  transition:all 0.3s;
+}
+.event-btn.selected { border-color:var(--gold); background:rgba(201,168,76,0.12); color:var(--gold-light); }
+
+.slider-wrap { position:relative; padding:0 4px; }
+.guests-display {
+  font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:300;
+  color:var(--gold); text-align:center; margin-bottom:16px;
+}
+input[type=range] {
+  -webkit-appearance:none; width:100%; height:2px;
+  background:linear-gradient(to right, var(--gold) 0%, var(--gold) var(--pct,50%), var(--glass-border) var(--pct,50%), var(--glass-border) 100%);
+  border-radius:2px; outline:none; cursor:none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:20px; height:20px;
+  border-radius:50%; background:var(--gold);
+  border:3px solid var(--dark); box-shadow:0 0 12px rgba(201,168,76,0.5);
+  transition:transform 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform:scale(1.3); }
+
+.form-nav { display:flex; gap:16px; margin-top:40px; justify-content:space-between; }
+
+/* ===== CHATBOT ===== */
+#chat-bubble {
+  position:fixed; bottom:32px; right:32px; z-index:9000;
+  width:60px; height:60px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold) 0%,#8B6914 100%);
+  display:flex; align-items:center; justify-content:center;
+  cursor:none;
+  box-shadow:0 8px 32px rgba(201,168,76,0.4);
+  transition:transform 0.3s;
+}
+#chat-bubble:hover { transform:scale(1.1); }
+#chat-bubble svg { width:26px; height:26px; fill:#1a1400; }
+
+#chatbot {
+  position:fixed; bottom:108px; right:32px; z-index:8999;
+  width:340px;
+  background:rgba(10,10,8,0.95);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  backdrop-filter:blur(30px);
+  overflow:hidden;
+  transform:translateY(20px) scale(0.95); opacity:0; pointer-events:none;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+#chatbot.open { transform:translateY(0) scale(1); opacity:1; pointer-events:all; }
+.chat-header { background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05)); padding:20px 24px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; gap:12px; }
+.chat-avatar { width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8B6914);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--dark); }
+.chat-header-text .name { font-size:14px; font-weight:600; color:#fff; }
+.chat-header-text .status { font-size:11px; color:var(--gold); display:flex;align-items:center;gap:6px; }
+.chat-header-text .status::before { content:''; width:6px;height:6px;border-radius:50%;background:#4ade80; }
+.chat-msgs { padding:20px; height:220px; overflow-y:auto; display:flex;flex-direction:column;gap:12px; }
+.chat-msg { max-width:80%; padding:10px 14px; border-radius:14px; font-size:13px; line-height:1.5; }
+.chat-msg.bot { background:rgba(255,255,255,0.06); color:var(--text); align-self:flex-start; border-radius:4px 14px 14px 14px; }
+.chat-msg.user { background:rgba(201,168,76,0.15); color:var(--gold-pale); align-self:flex-end; border-radius:14px 4px 14px 14px; border:1px solid rgba(201,168,76,0.2); }
+.chat-quick { padding:12px 20px; display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--glass-border); }
+.chat-quick-btn {
+  padding:7px 14px; border-radius:100px; font-size:11px; font-weight:500; letter-spacing:1px; text-transform:uppercase;
+  border:1px solid var(--glass-border); background:transparent; color:var(--muted); cursor:none; transition:all 0.2s;
+}
+.chat-quick-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.08); }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials { background:var(--dark2); }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+@media(max-width:900px){.testimonials-grid{grid-template-columns:1fr;}}
+.testi-card {
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:36px;
+  transition:all 0.4s ease;
+}
+.testi-card:hover { border-color:rgba(201,168,76,0.4); transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+.testi-stars { display:flex; gap:4px; margin-bottom:20px; }
+.testi-star { font-size:16px; color:var(--gold); }
+.testi-text { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:300; font-style:italic; line-height:1.6; color:var(--cream); margin-bottom:24px; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar { width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--glass-border); }
+.testi-name { font-size:13px;font-weight:500;color:#fff; }
+.testi-event { font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted); }
+
+/* ===== WHY US ===== */
+#why { background:var(--dark3); }
+.why-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px; }
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+.why-card {
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:36px 28px;
+  transition:all 0.4s;
+}
+.why-card:hover { border-color:rgba(201,168,76,0.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+.why-icon { font-size:36px;margin-bottom:20px; }
+.why-title { font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#fff;margin-bottom:10px; }
+.why-desc { font-size:13px;line-height:1.8;color:var(--muted); }
+
+/* ===== CONTACT ===== */
+#contact { background:var(--dark2); }
+.contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center; }
+.contact-img { width:100%;height:500px;object-fit:cover;border-radius:8px; }
+.contact-detail { display:flex;align-items:center;gap:16px;margin-bottom:24px; }
+.contact-detail-icon { width:44px;height:44px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0; }
+.contact-detail-label { font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px; }
+.contact-detail-val { font-size:15px;color:#fff; }
+
+/* ===== FOOTER ===== */
+footer {
+  background:var(--dark);
+  border-top:1px solid var(--glass-border);
+  padding:60px 40px 40px;
+  text-align:center;
+}
+.footer-logo { font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:#fff;margin-bottom:8px; letter-spacing:4px; }
+.footer-logo em { color:var(--gold); font-style:italic; }
+.footer-tagline { font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:40px; }
+.footer-links { display:flex;gap:32px;justify-content:center;margin-bottom:40px;flex-wrap:wrap; }
+.footer-links a { font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;cursor:none; }
+.footer-links a:hover { color:var(--gold); }
+.footer-divider { width:60px;height:1px;background:var(--glass-border);margin:40px auto; }
+.footer-copy { font-size:12px;color:var(--muted); }
+
+/* ===== NAV ===== */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:5000;
+  padding:24px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.5s;
+}
+nav.scrolled {
+  background:rgba(8,8,6,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  padding:16px 48px;
+}
+.nav-logo { font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:#fff;text-decoration:none;letter-spacing:3px;cursor:none; }
+.nav-logo em { color:var(--gold);font-style:italic; }
+.nav-links { display:flex;gap:32px;list-style:none; }
+.nav-links a { font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;cursor:none; }
+.nav-links a:hover { color:var(--gold-light); }
+.nav-cta { font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase; }
+
+/* ===== ANIMATIONS ===== */
+.reveal { opacity:0; transform:translateY(40px); transition:all 0.8s cubic-bezier(0.23,1,0.32,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .form-wrap{padding:32px 24px;}
+  .section-inner{padding:0 20px;}
+}
+@media(max-width:600px){
+  .hero-title{font-size:42px;}
+  .gallery-masonry{columns:2;}
+}
+
+/* Divider line */
+.gold-line { width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:20px 0; }
+
+/* Selected summary */
+.selected-summary {
+  background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;
+  padding:24px;margin-top:32px;display:none;
+}
+.selected-summary.visible{display:block;}
+.selected-summary h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--gold-light);margin-bottom:12px;}
+.selected-summary p{font-size:13px;color:var(--muted);line-height:1.8;}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Astra<em>è</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="btn-pill nav-cta" style="animation:none;opacity:1;padding:12px 28px;font-size:11px;">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <!-- Cinematic food/wedding background using a rich gradient animation as video fallback -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0800 0%,#1a1200 30%,#0d0a00 60%,#050400 100%);position:relative;overflow:hidden;">
+      <!-- Animated bokeh lights to simulate luxury scene -->
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(201,168,76,0.12) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 20% 70%,rgba(201,168,76,0.08) 0%,transparent 60%);animation:bgPulse 8s ease-in-out infinite alternate;"></div>
+      <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=1920&q=80" alt="Luxury catering" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.7;">
+    </div>
+  </div>
+  <style>@keyframes bgPulse{from{opacity:0.6}to{opacity:1}}</style>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Est. 2015 · Hyderabad, India</div>
+    <h1 class="hero-title">Luxury Catering for<br><em>Grand Celebrations</em></h1>
+    <p class="hero-sub">Where Taste Meets Experience</p>
+    <a href="#booking" class="btn-pill" id="hero-cta">Reserve Your Event <span>→</span></a>
+  </div>
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;animation:fadeUp 1s ease 2s forwards;opacity:0;">
+    <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);">Scroll</span>
+    <div style="width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;"></div>
+  </div>
+  <style>@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:0.5}50%{transform:scaleY(1.2);opacity:1}}</style>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-year"><span class="num">10+</span><span class="lbl">Years</span></div>
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Astraè kitchen">
+        <div class="about-img-accent"></div>
+      </div>
+      <div class="reveal">
+        <div class="s-label">Our Story</div>
+        <h2 class="s-title">Crafted with Passion,<br><em>Served with Grace</em></h2>
+        <div class="gold-line"></div>
+        <p class="s-desc">At Astraè, we believe that every celebration deserves an extraordinary culinary experience. Born in the heart of Hyderabad, we blend ancient Indian traditions with contemporary artistry to create moments that linger long after the last bite.</p>
+        <p class="s-desc" style="margin-top:16px;">From intimate gatherings to grand weddings, our team of master chefs curates bespoke menus that tell your unique story.</p>
+        <div class="stat-row">
+          <div class="stat-item"><span class="num">5000+</span><span class="lbl">Events</span></div>
+          <div class="stat-item"><span class="num">200+</span><span class="lbl">Dishes</span></div>
+          <div class="stat-item"><span class="num">50+</span><span class="lbl">Chefs</span></div>
+        </div>
+        <div style="margin-top:40px;">
+          <a href="#booking" class="btn-pill btn-pill-dark" style="animation:none;opacity:1;">Start Planning</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Why Choose Us</div>
+      <h2 class="s-title">The Astraè <em>Difference</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">👨‍🍳</div>
+        <div class="why-title">Master Chefs</div>
+        <p class="why-desc">Our team of 50+ seasoned chefs bring decades of expertise from India's finest culinary traditions.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🌿</div>
+        <div class="why-title">Farm Fresh</div>
+        <p class="why-desc">We source only the freshest, highest-quality ingredients directly from trusted local farms daily.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">✨</div>
+        <div class="why-title">Bespoke Menus</div>
+        <p class="why-desc">Every menu is crafted exclusively for your event — no two celebrations are ever the same.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🏆</div>
+        <div class="why-title">Award Winning</div>
+        <p class="why-desc">Recognized as Hyderabad's #1 luxury catering service for five consecutive years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Curated Menu</div>
+      <h2 class="s-title">A Feast for <em>Every Occasion</em></h2>
+      <p class="s-desc" style="text-align:center;margin:0 auto;">Select your preferred dishes. No limit — build your perfect menu.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="switchTab('veg')">🌿 Vegetarian</button>
+      <button class="menu-tab" onclick="switchTab('nonveg')">🍖 Non-Vegetarian</button>
+    </div>
+
+    <!-- VEG -->
+    <div class="menu-category active" id="cat-veg">
+
+      <div class="cat-label">Starters</div>
+      <div class="menu-grid" id="grid-veg-starters"></div>
+
+      <div class="cat-label">Main Course</div>
+      <div class="menu-grid" id="grid-veg-main"></div>
+
+      <div class="cat-label">Desserts</div>
+      <div class="menu-grid" id="grid-veg-desserts"></div>
+
+      <div class="cat-label">Juices & Beverages</div>
+      <div class="menu-grid" id="grid-veg-juices"></div>
+
+    </div>
+
+    <!-- NON-VEG -->
+    <div class="menu-category" id="cat-nonveg">
+
+      <div class="cat-label">Starters</div>
+      <div class="menu-grid" id="grid-nv-starters"></div>
+
+      <div class="cat-label">Main Course</div>
+      <div class="menu-grid" id="grid-nv-main"></div>
+
+      <div class="cat-label">Desserts</div>
+      <div class="menu-grid" id="grid-nv-desserts"></div>
+
+      <div class="cat-label">Drinks</div>
+      <div class="menu-grid" id="grid-nv-drinks"></div>
+
+    </div>
+
+    <!-- Selected summary -->
+    <div class="selected-summary" id="selected-summary">
+      <h4>Your Selection</h4>
+      <p id="selected-list"></p>
+    </div>
+
+    <div style="margin-top:40px;text-align:center;">
+      <a href="#booking" class="btn-pill btn-pill-dark" style="animation:none;opacity:1;">Proceed to Book</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Cart Bar -->
+<div class="cart-bar" id="cart-bar">
+  <span class="cart-count" id="cart-count">0</span>
+  <span style="width:1px;height:20px;background:var(--glass-border);"></span>
+  <span class="cart-label">Items Selected</span>
+  <a href="#booking" class="btn-pill btn-pill-dark" style="animation:none;opacity:1;padding:10px 24px;font-size:11px;">Continue →</a>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Gallery</div>
+      <h2 class="s-title">Moments We've <em>Created</em></h2>
+    </div>
+    <div class="gallery-masonry" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div id="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Reviews</div>
+      <h2 class="s-title">Words from Our <em>Beloved Clients</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Astraè transformed our wedding into an unforgettable culinary journey. Every single dish was a masterpiece. Our guests are still talking about it!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=5" alt="Priya">
+          <div><div class="testi-name">Priya Reddy</div><div class="testi-event">Wedding · 800 Guests</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Absolutely phenomenal service from start to finish. The biryani was extraordinary and the presentation rivaled the finest restaurants in the city."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=12" alt="Arjun">
+          <div><div class="testi-name">Arjun Mehta</div><div class="testi-event">Corporate Gala · 500 Guests</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My daughter's birthday was magical. The custom menu they designed was beyond anything we imagined. Pure luxury at every level."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=9" alt="Sunita">
+          <div><div class="testi-name">Sunita Sharma</div><div class="testi-event">Birthday · 200 Guests</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Reserve</div>
+      <h2 class="s-title">Plan Your <em>Celebration</em></h2>
+      <p class="s-desc" style="text-align:center;margin:0 auto;">Fill in the details and we'll craft a custom quote just for you.</p>
+    </div>
+    <div class="form-wrap reveal">
+      <!-- Steps indicator -->
+      <div class="steps-indicator">
+        <div class="step-dot active" id="sdot-1"><div class="step-dot-inner">1</div><div class="step-dot-label">Details</div></div>
+        <div class="step-dot" id="sdot-2"><div class="step-dot-inner">2</div><div class="step-dot-label">Event</div></div>
+        <div class="step-dot" id="sdot-3"><div class="step-dot-inner">3</div><div class="step-dot-label">Scale</div></div>
+        <div class="step-dot" id="sdot-4"><div class="step-dot-inner">4</div><div class="step-dot-label">Location</div></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="form-step active" id="step-1">
+        <div class="form-field"><label class="form-label">Full Name</label><input class="form-input" id="f-name" type="text" placeholder="Your name..."></div>
+        <div class="form-field"><label class="form-label">Phone Number</label><input class="form-input" id="f-phone" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-field"><label class="form-label">Email Address</label><input class="form-input" id="f-email" type="email" placeholder="your@email.com"></div>
+        <div class="form-nav"><div></div><button class="btn-pill btn-pill-dark" style="animation:none;opacity:1;" onclick="nextStep(2)">Next Step →</button></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" id="step-2">
+        <div class="form-field">
+          <label class="form-label">Event Type</label>
+          <div class="event-btns">
+            <button class="event-btn" onclick="selectEvent(this,'Wedding')">💍 Wedding</button>
+            <button class="event-btn" onclick="selectEvent(this,'Birthday')">🎂 Birthday</button>
+            <button class="event-btn" onclick="selectEvent(this,'Corporate')">🏢 Corporate</button>
+            <button class="event-btn" onclick="selectEvent(this,'Engagement')">💎 Engagement</button>
+            <button class="event-btn" onclick="selectEvent(this,'Anniversary')">🌹 Anniversary</button>
+            <button class="event-btn" onclick="selectEvent(this,'Other')">✨ Other</button>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-pill" style="animation:none;opacity:1;" onclick="nextStep(1)">← Back</button>
+          <button class="btn-pill btn-pill-dark" style="animation:none;opacity:1;" onclick="nextStep(3)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" id="step-3">
+        <div class="form-field"><label class="form-label">Event Date</label><input class="form-input" id="f-date" type="date"></div>
+        <div class="form-field">
+          <label class="form-label">Number of Guests</label>
+          <div class="guests-display" id="guests-display">150</div>
+          <div class="slider-wrap">
+            <input type="range" id="guests-slider" min="50" max="2000" value="150" step="10" oninput="updateGuests(this)">
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted);letter-spacing:1px;">
+            <span>50</span><span>2000+</span>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-pill" style="animation:none;opacity:1;" onclick="nextStep(2)">← Back</button>
+          <button class="btn-pill btn-pill-dark" style="animation:none;opacity:1;" onclick="nextStep(4)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="form-step" id="step-4">
+        <div class="form-field"><label class="form-label">Venue / Location</label><input class="form-input" id="f-location" type="text" placeholder="Hotel, banquet hall, address..."></div>
+        <div class="form-field"><label class="form-label">Additional Notes (Optional)</label><textarea class="form-input" id="f-notes" rows="4" placeholder="Any special requirements, dietary restrictions, themes..."></textarea></div>
+        <div class="form-nav">
+          <button class="btn-pill" style="animation:none;opacity:1;" onclick="nextStep(3)">← Back</button>
+          <button class="btn-pill btn-pill-dark" style="animation:none;opacity:1;" onclick="sendWhatsApp()">📲 Send via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="s-label" style="justify-content:center;">Get in Touch</div>
+      <h2 class="s-title">Let's Create Something <em>Extraordinary</em></h2>
+    </div>
+    <div class="contact-grid">
+      <img class="contact-img reveal" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurant ambiance">
+      <div class="reveal">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div><div class="contact-detail-label">Phone</div><div class="contact-detail-val">+91 92475 50609</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">💬</div>
+          <div><div class="contact-detail-label">WhatsApp</div><div class="contact-detail-val">+91 92475 50609</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div><div class="contact-detail-label">Location</div><div class="contact-detail-val">Hyderabad, Telangana, India</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div><div class="contact-detail-label">Hours</div><div class="contact-detail-val">Mon – Sun · 9 AM to 9 PM</div></div>
+        </div>
+        <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="https://wa.me/919247550609" target="_blank" class="btn-pill btn-pill-dark" style="animation:none;opacity:1;">WhatsApp Us</a>
+          <a href="tel:+919247550609" class="btn-pill" style="animation:none;opacity:1;">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Astra<em>è</em></div>
+  <div class="footer-tagline">Luxury Catering · Hyderabad</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#booking">Book</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2025 Astraè Catering. All Rights Reserved. Crafted with ♦ in Hyderabad.</p>
+</footer>
+
+<!-- CHATBOT -->
+<div id="chat-bubble" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+</div>
+<div id="chatbot">
+  <div class="chat-header">
+    <div class="chat-avatar">A</div>
+    <div class="chat-header-text">
+      <div class="name">Astraè Assistant</div>
+      <div class="status">Online now</div>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="chat-msg bot">Welcome to Astraè! 👋 I'm here to help you plan your perfect celebration. What can I assist you with?</div>
+  </div>
+  <div class="chat-quick">
+    <button class="chat-quick-btn" onclick="chatReply('pricing')">💰 Pricing</button>
+    <button class="chat-quick-btn" onclick="chatReply('menu')">🍽️ Menu</button>
+    <button class="chat-quick-btn" onclick="chatReply('book')">📅 Book</button>
+    <button class="chat-quick-btn" onclick="chatReply('whatsapp')">💬 WhatsApp</button>
+  </div>
+</div>
+
+<script>
+// ===== CURSOR =====
+const cur = document.getElementById('cursor');
+const curRing = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  curRing.style.left=rx+'px'; curRing.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.menu-card,.gallery-item,.menu-tab,.event-btn,.chat-quick-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('cursor-hover');curRing.classList.add('cursor-hover');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('cursor-hover');curRing.classList.remove('cursor-hover');});
+});
+
+// ===== RIPPLE =====
+document.querySelectorAll('.btn-pill').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const r=document.createElement('span');
+    r.classList.add('ripple');
+    const rect=this.getBoundingClientRect();
+    const size=Math.max(rect.width,rect.height);
+    r.style.width=r.style.height=size+'px';
+    r.style.left=(e.clientX-rect.left-size/2)+'px';
+    r.style.top=(e.clientY-rect.top-size/2)+'px';
+    this.appendChild(r);
+    setTimeout(()=>r.remove(),600);
+  });
+});
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ===== REVEAL ON SCROLL =====
+const reveals=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+reveals.forEach(r=>revObs.observe(r));
+
+// ===== GSAP SCROLL TRANSITIONS =====
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('section').forEach((sec,i)=>{
+  if(i===0) return;
+  gsap.fromTo(sec,
+    {opacity:0,y:80,scale:0.97},
+    {opacity:1,y:0,scale:1,duration:1.2,ease:'power3.out',
+     scrollTrigger:{trigger:sec,start:'top 85%',end:'top 30%',scrub:false,toggleActions:'play none none reverse'}}
+  );
+});
+
+// ===== MENU DATA =====
+const menuData = {
+  vegStarters: [
+    {name:'Paneer Tikka', price:'₹120', img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'},
+    {name:'Veg Manchurian', price:'₹100', img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'},
+    {name:'Hara Bhara Kebab', price:'₹110', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'},
+    {name:'Spring Rolls', price:'₹90', img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80'},
+    {name:'Chilli Paneer', price:'₹130', img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'},
+    {name:'Corn Cheese Balls', price:'₹120', img:'https://images.unsplash.com/photo-1574126154517-d1e0d89ef734?w=400&q=80'},
+    {name:'Veg Seekh Kebab', price:'₹140', img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80'},
+    {name:'Stuffed Mushrooms', price:'₹150', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80'},
+    {name:'Baby Corn Fry', price:'₹100', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+    {name:'Aloo Tikki', price:'₹80', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'},
+  ],
+  vegMain: [
+    {name:'Paneer Butter Masala', price:'₹180', img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80'},
+    {name:'Veg Biryani', price:'₹150', img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80'},
+    {name:'Dal Makhani', price:'₹140', img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'},
+    {name:'Mix Veg Curry', price:'₹130', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+    {name:'Kadai Paneer', price:'₹170', img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'},
+    {name:'Palak Paneer', price:'₹160', img:'https://images.unsplash.com/photo-1574126154517-d1e0d89ef734?w=400&q=80'},
+    {name:'Veg Kofta', price:'₹150', img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'},
+    {name:'Jeera Rice', price:'₹120', img:'https://images.unsplash.com/photo-1536304993881-ff86e0c9a75f?w=400&q=80'},
+    {name:'Butter Naan', price:'₹40', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+    {name:'Roti / Chapati', price:'₹20', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'},
+  ],
+  vegDesserts: [
+    {name:'Gulab Jamun', price:'₹60', img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'},
+    {name:'Rasmalai', price:'₹70', img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80'},
+    {name:'Kulfi Falooda', price:'₹90', img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80'},
+    {name:'Gajar Halwa', price:'₹65', img:'https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=400&q=80'},
+    {name:'Kheer', price:'₹55', img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'},
+    {name:'Mango Ice Cream', price:'₹80', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80'},
+    {name:'Rasgulla', price:'₹55', img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80'},
+    {name:'Double Ka Meetha', price:'₹75', img:'https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=400&q=80'},
+    {name:'Jalebi', price:'₹50', img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'},
+    {name:'Phirni', price:'₹65', img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80'},
+  ],
+  vegJuices: [
+    {name:'Fresh Mango Juice', price:'₹60', img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80'},
+    {name:'Watermelon Cooler', price:'₹50', img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&q=80'},
+    {name:'Rose Sharbat', price:'₹55', img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80'},
+    {name:'Coconut Water', price:'₹45', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80'},
+    {name:'Mint Lemonade', price:'₹50', img:'https://images.unsplash.com/photo-1523371054106-bbf80586c38c?w=400&q=80'},
+    {name:'Orange Juice', price:'₹60', img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80'},
+    {name:'Jaljeera', price:'₹40', img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80'},
+    {name:'Masala Chaas', price:'₹45', img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&q=80'},
+    {name:'Thandai', price:'₹65', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80'},
+    {name:'Pineapple Juice', price:'₹55', img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80'},
+  ],
+  nvStarters: [
+    {name:'Chicken Tikka', price:'₹160', img:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&q=80'},
+    {name:'Chicken 65', price:'₹150', img:'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=400&q=80'},
+    {name:'Fish Fry', price:'₹180', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+    {name:'Mutton Seekh Kebab', price:'₹200', img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80'},
+    {name:'Prawn Fry', price:'₹220', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80'},
+    {name:'Chicken Lollipop', price:'₹170', img:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&q=80'},
+    {name:'Egg Devil', price:'₹120', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80'},
+    {name:'Tandoori Chicken', price:'₹190', img:'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=400&q=80'},
+    {name:'Chilli Chicken', price:'₹160', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+    {name:'Fish Tikka', price:'₹190', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+  ],
+  nvMain: [
+    {name:'Chicken Biryani', price:'₹200', img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80'},
+    {name:'Mutton Biryani', price:'₹260', img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&q=80'},
+    {name:'Mutton Curry', price:'₹240', img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'},
+    {name:'Butter Chicken', price:'₹210', img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80'},
+    {name:'Fish Curry', price:'₹230', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80'},
+    {name:'Prawn Masala', price:'₹280', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80'},
+    {name:'Chicken Chettinad', price:'₹220', img:'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=400&q=80'},
+    {name:'Egg Curry', price:'₹140', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80'},
+    {name:'Nalli Nihari', price:'₹280', img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80'},
+    {name:'Chicken Haleem', price:'₹180', img:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&q=80'},
+  ],
+  nvDesserts: [
+    {name:'Double Ka Meetha', price:'₹75', img:'https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=400&q=80'},
+    {name:'Shahi Tukda', price:'₹80', img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'},
+    {name:'Qubani ka Meetha', price:'₹85', img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80'},
+    {name:'Gulab Jamun', price:'₹60', img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'},
+    {name:'Rasmalai', price:'₹70', img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400&q=80'},
+    {name:'Ice Cream Scoop', price:'₹80', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80'},
+    {name:'Kulfi', price:'₹70', img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80'},
+    {name:'Haleem Dessert', price:'₹90', img:'https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=400&q=80'},
+    {name:'Jalebi', price:'₹50', img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'},
+    {name:'Kheer', price:'₹55', img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'},
+  ],
+  nvDrinks: [
+    {name:'Hyderabadi Sharbat', price:'₹55', img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80'},
+    {name:'Lassi', price:'₹60', img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&q=80'},
+    {name:'Fresh Lime Soda', price:'₹45', img:'https://images.unsplash.com/photo-1523371054106-bbf80586c38c?w=400&q=80'},
+    {name:'Mango Shake', price:'₹70', img:'https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80'},
+    {name:'Masala Tea', price:'₹35', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80'},
+    {name:'Cold Coffee', price:'₹65', img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&q=80'},
+    {name:'Rose Milk', price:'₹55', img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80'},
+    {name:'Coconut Water', price:'₹45', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80'},
+    {name:'Jaljeera', price:'₹40', img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80'},
+    {name:'Paan Sharbat', price:'₹50', img:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&q=80'},
+  ],
+};
+
+// Selection tracking
+const selected = {};
+
+function buildGrid(gridId, items, category) {
+  const grid = document.getElementById(gridId);
+  if(!grid) return;
+  grid.innerHTML = '';
+  items.forEach((item,i)=>{
+    const key = category+'_'+i;
+    const card = document.createElement('div');
+    card.className='menu-card';
+    card.dataset.key=key;
+    card.dataset.name=item.name;
+    card.dataset.price=item.price;
+    card.innerHTML=`
+      <img class="menu-card-img" src="${item.img}" alt="${item.name}" loading="lazy">
+      <div class="menu-card-body">
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-price">${item.price} / plate</div>
+      </div>
+      <div class="menu-card-check">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>`;
+    card.addEventListener('click',()=>toggleItem(card,key,item.name));
+    grid.appendChild(card);
+  });
+}
+
+function toggleItem(card,key,name){
+  if(selected[key]){
+    delete selected[key];
+    card.classList.remove('selected');
+  } else {
+    selected[key]=name;
+    card.classList.add('selected');
+  }
+  updateCart();
+}
+
+function updateCart(){
+  const count=Object.keys(selected).length;
+  const bar=document.getElementById('cart-bar');
+  document.getElementById('cart-count').textContent=count;
+  bar.classList.toggle('visible',count>0);
+  const summary=document.getElementById('selected-summary');
+  const list=document.getElementById('selected-list');
+  if(count>0){
+    summary.classList.add('visible');
+    list.textContent=Object.values(selected).join(' · ');
+  } else {
+    summary.classList.remove('visible');
+  }
+}
+
+buildGrid('grid-veg-starters', menuData.vegStarters, 'vs');
+buildGrid('grid-veg-main', menuData.vegMain, 'vm');
+buildGrid('grid-veg-desserts', menuData.vegDesserts, 'vd');
+buildGrid('grid-veg-juices', menuData.vegJuices, 'vj');
+buildGrid('grid-nv-starters', menuData.nvStarters, 'ns');
+buildGrid('grid-nv-main', menuData.nvMain, 'nm');
+buildGrid('grid-nv-desserts', menuData.nvDesserts, 'nd');
+buildGrid('grid-nv-drinks', menuData.nvDrinks, 'nk');
+
+function switchTab(tab){
+  document.querySelectorAll('.menu-tab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='veg'?0:1)));
+  document.getElementById('cat-veg').classList.toggle('active',tab==='veg');
+  document.getElementById('cat-nonveg').classList.toggle('active',tab==='nonveg');
+}
+
+// ===== GALLERY =====
+const galleryImgs = [
+  {src:'https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80',label:'Grand Wedding Spread'},
+  {src:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80',label:'Fine Dining Setup'},
+  {src:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80',label:'Paneer Delights'},
+  {src:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80',label:'Hyderabadi Biryani'},
+  {src:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80',label:'Banquet Hall'},
+  {src:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80',label:'Dessert Table'},
+  {src:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=80',label:'Signature Curries'},
+  {src:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80',label:'Live Cooking'},
+  {src:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80',label:'Kebab Station'},
+  {src:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600&q=80',label:'Sweet Endings'},
+  {src:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80',label:'Street Style Starters'},
+  {src:'https://images.unsplash.com/photo-1546173159-315724a31696?w=600&q=80',label:'Welcome Drinks'},
+];
+const galleryGrid = document.getElementById('gallery-grid');
+galleryImgs.forEach(g=>{
+  const div=document.createElement('div');
+  div.className='gallery-item';
+  div.innerHTML=`<img src="${g.src}" alt="${g.label}" loading="lazy"><div class="gallery-overlay"><span>${g.label}</span></div>`;
+  div.addEventListener('click',()=>openLightbox(g.src));
+  galleryGrid.appendChild(div);
+});
+
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this||e.target.id==='lightbox-close') closeLightbox();
+});
+
+// ===== BOOKING FORM =====
+let currentStep=1;
+const formData={name:'',phone:'',email:'',eventType:'',date:'',guests:150,location:'',notes:''};
+
+function nextStep(n){
+  document.getElementById('step-'+currentStep).classList.remove('active');
+  document.getElementById('sdot-'+currentStep).classList.remove('active');
+  document.getElementById('sdot-'+currentStep).classList.add('done');
+  currentStep=n;
+  document.getElementById('step-'+currentStep).classList.add('active');
+  document.getElementById('sdot-'+currentStep).classList.add('active');
+  document.getElementById('sdot-'+currentStep).classList.remove('done');
+}
+
+function selectEvent(el,type){
+  document.querySelectorAll('.event-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  formData.eventType=type;
+}
+
+function updateGuests(el){
+  const v=parseInt(el.value);
+  formData.guests=v;
+  document.getElementById('guests-display').textContent=v>=2000?'2000+':v;
+  const pct=((v-50)/(2000-50)*100)+'%';
+  el.style.setProperty('--pct',pct);
+}
+updateGuests(document.getElementById('guests-slider'));
+
+function sendWhatsApp(){
+  formData.name=document.getElementById('f-name').value||'Guest';
+  formData.phone=document.getElementById('f-phone').value||'N/A';
+  formData.email=document.getElementById('f-email').value||'N/A';
+  formData.date=document.getElementById('f-date').value||'TBD';
+  formData.location=document.getElementById('f-location').value||'TBD';
+  formData.notes=document.getElementById('f-notes').value||'None';
+
+  const vegSel=Object.entries(selected).filter(([k])=>k.startsWith('v')).map(([,v])=>v);
+  const nvSel=Object.entries(selected).filter(([k])=>k.startsWith('n')).map(([,v])=>v);
+
+  const msg=`Hello Astraè Catering,
+
+My name is ${formData.name}.
+Phone: ${formData.phone}
+Email: ${formData.email}
+
+Event: ${formData.eventType||'Not specified'}
+Date: ${formData.date}
+Guests: ${formData.guests}
+Location: ${formData.location}
+
+Selected Menu:
+Veg Items: ${vegSel.length?vegSel.join(', '):'None selected'}
+Non-Veg Items: ${nvSel.length?nvSel.join(', '):'None selected'}
+
+Additional Notes: ${formData.notes}
+
+Please share the quotation. Thank you!`;
+
+  window.open('https://wa.me/919247550609?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ===== CHATBOT =====
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatbot').classList.toggle('open',chatOpen);
+}
+const replies={
+  pricing:"Our packages start from ₹350/plate for veg and ₹450/plate for non-veg, customizable based on your menu selection. Let me connect you with our team for a personalized quote! 📋",
+  menu:"We offer 200+ dishes across veg and non-veg categories — from traditional Hyderabadi Biryani to live counters. Scroll up to explore our full menu! 🍽️",
+  book:"You can book directly through our form on this page, or click below to reach us on WhatsApp for instant assistance! 📅",
+  whatsapp:"Connecting you to WhatsApp now... Our team responds within minutes! 💬"
+};
+function chatReply(key){
+  const msgs=document.getElementById('chat-msgs');
+  const userMsg=document.createElement('div');
+  userMsg.className='chat-msg user';
+  userMsg.textContent={pricing:'Pricing info',menu:'Tell me about the menu',book:'I want to book',whatsapp:'Reach on WhatsApp'}[key];
+  msgs.appendChild(userMsg);
+  setTimeout(()=>{
+    const botMsg=document.createElement('div');
+    botMsg.className='chat-msg bot';
+    botMsg.textContent=replies[key];
+    msgs.appendChild(botMsg);
+    msgs.scrollTop=msgs.scrollHeight;
+    if(key==='whatsapp'){
+      setTimeout(()=>window.open('https://wa.me/919247550609','_blank'),800);
+    }
+  },600);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ===== MAGNETIC BUTTON EFFECT =====
+document.querySelectorAll('.btn-pill').forEach(btn=>{
+  btn.addEventListener('mousemove',function(e){
+    const r=this.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2;
+    const y=e.clientY-r.top-r.height/2;
+    this.style.transform=`translate(${x*0.15}px,${y*0.15}px) scale(1.04)`;
+    const rx=(e.clientX-r.left)/r.width*100;
+    const ry=(e.clientY-r.top)/r.height*100;
+    this.style.setProperty('--rx',rx+'%');
+    this.style.setProperty('--ry',ry+'%');
+  });
+  btn.addEventListener('mouseleave',function(){
+    this.style.transform='';
+  });
+});
+</script>
+</body>
+</html>
